@@ -1,0 +1,13 @@
+# Key | Business objective | Owner | Appetite | Event counted each quarter | Maximum | Response above limit
+ID|Limit access to approved work|CISO|Very low|Unapproved privileged grants|0|Suspend affected grants and notify Security
+DATA|Keep customer records private|Privacy lead|Very low|Confirmed cross-customer disclosures|0|Isolate affected workflows and engage Privacy
+OPS|Maintain essential service|COO|Low|Minutes of critical service interruption|60|Invoke continuity plan and brief Operations
+SW|Ship reviewed software|CTO|Low|Unreviewed production changes|0|Freeze affected deployments and verify rollback
+RES|Resolve exposure quickly|CISO|Low|Critical findings past deadline|0|Require executive remediation review
+TRUST|Honor signed commitments|General counsel|Very low|Unsupported customer attestations|0|Stop release and notify Legal
+AUD|Provide reliable assurance|Risk director|Low|Days without current audit feeds|2|Withdraw affected conclusions and reconcile manually
+PEO|Protect facilities and staff|COO|Low|Unescorted restricted visits|0|Check badge logs and investigate exposure
+AI|Keep agent authority bounded|CTO|Very low|Unauthorized consequential actions|0|Suspend action scope and convene AI review
+MODEL|Deploy evaluated models|Research director|Low|Unevaluated material model releases|0|Hold rollout pending independent review
+KNOW|Preserve retrieval integrity|Data director|Low|Unverified production corpus changes|0|Quarantine the index and restore trusted sources
+LAB|Enable bounded research|Research director|Moderate|Sandbox jobs over internal cost target|5|Review quotas before allocating more capacity
