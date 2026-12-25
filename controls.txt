@@ -1,0 +1,167 @@
+# Domain | common objective | operator | system | appetite | CSF category | risk event
+# Frequency | activity | evidence | independent test
+@IAM|Limit standing access|Identity team|Directory|ID|PR.AA|A retained account exposes customer records
+On hire|Match new accounts to approved roles|Hire tickets|Compare start dates and assigned roles to HR approvals
+On transfer|Remove obsolete permissions|Transfer log|Compare prior roles with post-transfer rights
+Daily|Disable leavers by end of last shift|Separation feed|Match every leaver to a disable timestamp
+Quarterly|Review every privileged identity|Review decisions|Reconcile human and machine identities with signed decisions
+@PAM|Constrain administrative work|Access engineering|Privilege vault|ID|PR.AA|Untracked administrators alter production
+Per request|Require independent admin approval|Grant log|Compare requester and approver identities
+Hourly|Expire temporary elevation|Session list|Find sessions beyond approved end times
+Daily|Review emergency access|Emergency register|Match activations to incident IDs and next-day reviews
+Weekly|Investigate shared administrator use|Admin activity|Trace shared sessions back to named custodians
+@GOV|Keep decisions accountable|Risk office|Policy registry|TRUST|GV.PO|Stale standards drive inaccurate assurances
+Annually|Renew policy ownership|Signed register|Match active policies to current officers
+Quarterly|Publish policy revisions|Release history|Trace approvals to versions shown to staff
+On change|Identify affected business units|Impact notes|Compare rollout scope with dependency inventory
+Monthly|Resolve conflicting requirements|Decision log|Check disputed clauses for Legal disposition
+@ERM|Escalate material exposure|Enterprise risk|Risk ledger|RES|GV.RM|Critical exposure persists without escalation
+Quarterly|Confirm tolerance limits|Committee minutes|Trace each changed limit to a vote
+Monthly|Review overdue high risks|Aging report|Recalculate open days against assigned dates
+On breach|Notify the risk committee|Breach log|Match threshold crossings to notifications
+Quarterly|Reassess residual risk|Review sheets|Reperform ratings against current evidence
+@EXC|Prevent indefinite waivers|Security GRC|Exception tracker|RES|GV.OV|An expired waiver hides unresolved risk
+On request|Name affected resources|Scope sheet|Check resource IDs against finding scope
+On approval|Verify signer authority|Decision record|Compare exposure tier with delegation matrix
+Daily|Escalate expired exceptions|Expiry queue|Compare end dates with active exclusions
+On renewal|Challenge repeated extensions|Renewal notes|Check for new evidence and revised milestones
+@AUD|Protect evidence quality|Assurance team|Evidence store|AUD|GV.OV|An incomplete report supports a clean opinion
+Per extract|Record filters and timestamps|Extract manifest|Replay the documented period filters
+Per review|Check source totals|Reconciliation sheet|Compare distinct IDs in both directions
+Weekly|Identify stale collections|Collector history|Compare last successful pulls with source schedules
+Per report|Require a second reviewer|Sign-off log|Verify the preparer did not approve the conclusion
+@DLP|Keep restricted data in scope|Data protection|Data catalog|DATA|PR.DS|An export crosses a customer boundary
+On intake|Classify customer datasets|Classification log|Trace new stores to assigned sensitivity labels
+Per export|Verify destination approval|Transfer records|Compare recipients with approved customer destinations
+Monthly|Remove expired copies|Deletion receipts|Reconcile retention dates with deletion outcomes
+Daily|Investigate boundary alerts|Alert ledger|Match high severity alerts to investigation records
+@CRY|Maintain protected storage|Platform team|Key inventory|DATA|PR.DS|Restricted backups lack required protection
+Daily|Check storage protection settings|Storage inventory|Compare protected flags with restricted asset list
+Monthly|Review key administrators|Key access report|Reconcile operators with delegated custodians
+Weekly|Check rotation deadlines|Rotation log|Compare due dates with completion dates
+On retirement|Record key disposition|Retirement ticket|Confirm dependencies were reviewed before retirement
+@CLD|Track cloud ownership|Cloud operations|Account registry|DATA|ID.AM|Unowned environments escape data oversight
+Daily|Register new cloud accounts|Billing export|Match billed accounts to registry entries
+Weekly|Identify unlabeled storage|Resource inventory|Trace unclassified assets to follow-up tickets
+Monthly|Confirm resource custodians|Ownership report|Compare owners to active staff
+On exit|Retire obsolete accounts|Closure checklist|Check final inventory for remaining resources
+@CHG|Review production changes|Release team|Deployment pipeline|SW|PR.PS|A release skips required review
+Per release|Link deployments to requests|Deployment manifest|Match each release ID to a ticket
+Per release|Require a separate approver|Merge record|Check author and reviewer identities
+Per emergency|Obtain next-day retrospective review|Emergency queue|Compare implementation and review times
+Per rollback|Verify service restoration|Rollback report|Trace post-rollback checks to service levels
+@SDLC|Maintain trusted builds|Developer platform|Build service|SW|PR.PS|A build uses unreviewed components
+Per build|Record component versions|Build inventory|Compare resolved versions to approved inputs
+Per merge|Require test completion|Test history|Check required suites against actual jobs
+Per release|Link artifacts to source|Build manifest|Trace artifact identifiers to reviewed commits
+Weekly|Review pipeline rule changes|Configuration diff|Compare rule revisions with approval history
+@VUL|Prioritize critical fixes|Security operations|Issue tracker|RES|ID.RA|Critical issues remain open beyond target
+Daily|Assign asset owners|Finding export|Match open items to active owner records
+Weekly|Validate severity overrides|Override register|Check original ratings against documented rationale
+Daily|Escalate missed deadlines|Escalation queue|Compare due dates to escalation timestamps
+On closure|Request independent retest|Retest record|Verify scope covers the original affected population
+@LOG|Maintain usable event records|Detection team|Event archive|AUD|PR.PS|Silent feeds conceal consequential actions
+Hourly|Check feed arrival|Heartbeat log|Match expected sources to recent arrivals
+Daily|Reconcile event counts|Source counters|Compare source and indexed totals by hour
+Monthly|Review archive permissions|Archive grants|Verify producers cannot alter retained events
+Quarterly|Test event retrieval|Retrieval ticket|Trace a sampled archived event to its originating record
+@IRM|Contain service disruptions|Incident lead|Incident desk|OPS|RS.MA|Unassigned incidents prolong outages
+Per incident|Assign an incident lead|Incident record|Compare declaration and acknowledgement times
+Per incident|Classify customer impact|Impact brief|Compare affected services with dependency map
+On recovery|Confirm service stability|Recovery checks|Compare recovery samples with availability targets
+After incident|Assign corrective actions|Review minutes|Trace each commitment to a dated ticket
+@BCM|Restore essential operations|Continuity team|Recovery registry|OPS|RC.RP|Fallback procedures fail during an outage
+Quarterly|Refresh critical dependencies|Dependency map|Compare production changes with recovery scope
+Quarterly|Exercise manual fallback|Exercise notes|Compare processed volume with minimum demand
+Monthly|Test restoration|Restore report|Recalculate elapsed time against recovery objective
+After exercise|Track recovery gaps|Action register|Trace missed objectives to assigned work
+@TPR|Validate inherited safeguards|Vendor risk|Provider register|TRUST|GV.SC|A provider report excludes the purchased service
+On intake|Record service dependencies|Vendor intake|Trace purchases to in-scope services
+Annually|Review assurance periods|Provider reports|Compare coverage dates with reliance period
+Per report|Assign customer obligations|Responsibility matrix|Trace each customer duty to internal evidence
+On exit|Confirm data return|Exit record|Compare retained stores with deletion confirmations
+@HR|Limit insider exposure|People operations|Staff register|ID|PR.AA|Inactive staff retain physical or logical access
+On hire|Confirm start authorization|Personnel file|Compare onboarding approvals to actual access start
+Weekly|Review contractor end dates|Contract roster|Check expired contracts for active accounts
+On transfer|Notify access owners|Transfer notice|Trace each changed department to review tickets
+On departure|Recover access devices|Asset receipts|Match assigned tokens to return or revocation records
+@PHY|Protect restricted rooms|Facilities|Badge service|PEO|PR.AA|An unescorted visitor enters a restricted room
+Per visit|Assign visitor escorts|Visitor register|Check entry times against escort presence
+Daily|Expire temporary badges|Badge report|Reconcile expired passes to active badge list
+Monthly|Review restricted room access|Door roster|Compare grants with approved personnel
+Per incident|Investigate door alarms|Alarm history|Trace after-hours alarms to documented dispositions
+@CUS|Honor product commitments|Customer trust|Contract register|TRUST|GV.OC|A sales response overstates assurance
+Per contract|Record security promises|Clause register|Compare signed terms with tracked requirements
+Per response|Validate claims against evidence|Questionnaire|Trace affirmative answers to current workpapers
+Monthly|Review expiring commitments|Renewal queue|Compare notice dates to Legal assignments
+On change|Reassess customer impact|Change memo|Compare affected tenants with notification list
+@NET|Separate sensitive workloads|Infrastructure team|Network inventory|DATA|PR.IR|A shared service crosses an isolation boundary
+On change|Review zone assignments|Zone map|Compare workload labels to approved placement
+Weekly|Review temporary connectivity|Rule register|Check end dates against current approvals
+Monthly|Verify environment separation|Boundary report|Compare permitted paths against signed architecture
+On retirement|Remove obsolete routes|Decommission log|Trace retired resources to configuration removals
+@AIG|Govern AI use changes|AI governance|Use register|MODEL|GV.OV|A new audience inherits an obsolete decision
+On intake|Assign risk tier|Use brief|Compare autonomy and data classes to tier criteria
+On change|Reopen material changes|Version history|Trace new audiences to fresh decisions
+Quarterly|Reconfirm business sponsors|Owner roster|Identify orphaned use cases by department
+On retirement|Remove obsolete approvals|Retirement log|Match retired cases to disabled endpoints
+@MOD|Trace model releases|Model operations|Model registry|MODEL|PR.PS|A model revision skips release review
+Per release|Record approved versions|Release manifest|Match deployed model IDs to authorization
+On change|Recheck behavior after updates|Evaluation report|Compare new outcomes with approved baseline
+Per release|Preserve rollback options|Rollback record|Verify a tested prior version remains available
+Monthly|Track provider retirements|Lifecycle notices|Compare end dates to migration plans
+@AGT|Bound delegated actions|Agent platform|Tool broker|AI|PR.AA|An agent initiates unauthorized refunds
+Per action|Check caller authority|Authorization trace|Match user rights to requested operation|ASI03
+Per handoff|Limit downstream permissions|Delegation log|Compare recipient scope with original grant|ASI07
+Per session|Enforce approved task scope|Task history|Compare recorded actions with original task objective|ASI01
+Per refund|Require independent approval|Refund ledger|Match amount and recipient to prior signed authorization|LLM06
+@NHI|Keep agent identities accountable|Identity team|Workload directory|ID|PR.AA|A departed employee leaves an active agent
+On creation|Assign a human sponsor|Identity registration|Match sponsors against current HR records|ASI03
+On departure|Suspend unassigned agents|Transfer queue|Reconcile departing sponsors to remaining identities
+Quarterly|Recertify tool permissions|Grant decisions|Compare granted tools to approved task scope|ASI02
+On retirement|Revoke delegated rights|Revocation record|Check remaining active grants for retired IDs
+@AID|Protect model inputs|Data stewardship|Dataset registry|KNOW|PR.DS|An unapproved source changes model behavior
+On intake|Verify source provenance|Dataset manifest|Check all inputs against approved publishers|LLM04
+Per build|Approve training data changes|Dataset diff|Trace added records to signed usage decisions
+Monthly|Review retention exclusions|Retention log|Compare excluded records to current training sets
+Per refresh|Exclude restricted data|Classification report|Match sensitive labels to permitted ingestion scope|LLM02
+@AIE|Verify model quality|Evaluation team|Evaluation suite|MODEL|ID.RA|Unsupported conclusions influence customers
+Per release|Check cited claims|Reference answers|Compare cited passages to each material assertion|LLM09
+Per release|Evaluate uncertain answers|Abstention report|Check missing-source cases for escalation
+Per change|Review subgroup outcomes|Cohort results|Recalculate rates with cohort denominators
+Weekly|Review reported errors|Correction log|Trace confirmed errors to assigned reviewers
+@AIR|Require independent assurance|Security assurance|Assessment register|MODEL|ID.RA|A release proceeds with unresolved assessment gaps
+Before assessment|Approve test boundaries|Signed scope|Compare environments and dates to authorization
+Before launch|Commission independent AI red team review|Assessment report|Verify independence and documented instruction-boundary coverage|LLM01
+On material change|Review application penetration test scope|Coverage matrix|Check new execution boundaries against authorized assessment scope|ASI05
+Before restart|Require independent retesting|Retest letter|Match material findings to fresh verification
+@AIL|Trace agent behavior|Detection team|Agent event store|AI|DE.CM|An agent continues acting outside its mandate
+Per action|Record actor and intent|Tool trace|Link each tool call to its initiating user
+Hourly|Flag unexpected agent activity|Alert history|Reconcile out-of-scope actions to investigations|ASI10
+Daily|Confirm event completeness|Broker counters|Compare call totals with recorded outcomes
+On alert|Review linked workflow impact|Dependency trace|Match downstream failures to containment decisions|ASI08
+@AIT|Review model dependencies|AI procurement|Supplier inventory|MODEL|GV.SC|A supplier change invalidates prior approval
+On intake|Record model dependencies|AI component list|Match deployed dependencies to known publishers|LLM03
+On update|Review external tool providers|Integration manifest|Trace provider changes to risk reassessment|ASI04
+Annually|Check data use commitments|Provider terms|Compare permitted use to current contract
+On exit|Test alternate service|Continuity notes|Compare fallback performance with agreed needs
+@HIL|Maintain meaningful oversight|Product operations|Decision queue|AI|GV.RR|Reviewers accept incorrect recommendations
+Per decision|Show primary sources|Review packet|Verify reviewers saw the relevant source before approval|ASI09
+Weekly|Sample human overrides|Override log|Trace disagreements to independent dispositions
+Quarterly|Exercise manual intervention|Exercise results|Compare stop requests to cessation of actions
+On outage|Route cases to staff|Fallback queue|Match pending decisions to manual assignments
+@RAG|Isolate retrieved information|Knowledge team|Search index|DATA|PR.DS|A user receives another tenant’s material
+Per query|Apply document permissions|Retrieval trace|Compare returned document IDs with user entitlements|LLM08
+On refresh|Remove withdrawn sources|Removal manifest|Reconcile revoked documents with current index
+Per session|Separate memory by tenant|Context manifest|Verify saved context belongs to current tenant|ASI06
+Per release|Keep secrets outside instructions|Configuration review|Verify instructions contain no restricted credentials|LLM07
+@MCP|Constrain connected tools|Integration team|Tool gateway|AI|PR.PS|Unreviewed tool output triggers unintended activity
+On registration|Approve tool capabilities|Tool declaration|Compare requested actions to sponsor authorization|ASI02
+Per response|Validate output before use|Validation record|Confirm downstream consumers require accepted schemas|LLM05
+Per change|Review tool definition changes|Definition history|Trace new actions to fresh approval
+Daily|Reconcile disabled integrations|Gateway inventory|Check disabled tools for later activity
+@LAB|Limit research resource exposure|Research platform|Sandbox scheduler|LAB|PR.IR|Unbounded experiments consume shared capacity
+Per run|Enforce experiment budgets|Usage records|Compare consumed units to job limits|LLM10
+Weekly|Review quota overrides|Override tickets|Verify each increase has an expiry date
+Per run|Separate research workloads|Placement report|Match experiments to designated sandbox resources
+Daily|Stop expired jobs|Scheduler history|Compare job end times with authorized windows
