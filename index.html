@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian AI | Control library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172e45;font:16px/1.42 Arial,sans-serif}
+main,nav{max-width:1300px;margin:auto;padding:21px 32px}
+header{background:#132c45;color:white}nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:21px}small{font:bold 12px/1.4 Arial;letter-spacing:1px;text-transform:uppercase;color:#536a80}nav small{color:#9edfdc}
+h1,h2,p{margin:0}h1{font:700 32px/1.4 Georgia}h2{font-size:23px;margin:6px 0}p{color:#485f74}
+a{color:#095f68;font-weight:bold}button,input,select{font:inherit;color:inherit;border:1px solid #bdcbd7;background:white;border-radius:7px;padding:10px 12px;max-width:100%}button,select{cursor:pointer}
+#stats,.grid{display:grid;gap:16px;margin:17px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+section,aside,article{border:1px solid #dae2e9;border-radius:12px;background:white;min-width:0}
+article{padding:14px 19px}article strong{font-size:28px;display:block}
+article:first-child{background:#174663;color:white}article:first-child small{color:#c7eef2}
+.grid{grid-template-columns:1fr 1.22fr;align-items:start}
+.tools{padding:15px;gap:8px;justify-content:flex-start}input{width:100%}select{flex:auto;font-size:14px}
+#list{max-height:415px;overflow:auto;border-bottom:1px solid #dae2e9}
+.entry{width:100%;display:grid;grid-template-columns:84px 1fr auto;text-align:left;gap:6px;align-items:center;padding:14px;font-size:15px;border:0;border-radius:0;border-top:1px solid #e6ebef}
+.entry[aria-pressed=true],.entry:hover{background:#e5f4f1;box-shadow:inset 4px 0 #0d7069}
+.entry b{font-size:13px;color:#36536e}em{font:bold 12px Arial;border-radius:5px;padding:6px 8px;background:#eef1f5;color:#536678}
+.Failed,.Design{background:#ffebe3;color:#9d371e}.Incomplete{background:#fff1ca;color:#825710}.Supported{background:#d6f4e7;color:#08624a}
+aside{padding:20px}aside p{margin:3px 0 11px;font-size:15px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+#tabs button{font-size:14px;padding:8px 11px}
+#tabs button[aria-pressed=true],#download{background:#0a695f;color:white;border-color:#0a695f}
+.box{padding:13px;background:#f3f6fa;border-radius:8px;margin:10px 0}
+.box p:last-child{margin:4px 0 0}.stage{display:block;width:100%;margin:6px 0 10px}
+footer{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;padding-bottom:20px}
+#count{padding:12px 16px;font-size:14px}
+@media(max-width:900px){main,nav{padding:14px}.grid{grid-template-columns:minmax(0,1fr)}#stats{grid-template-columns:1fr 1fr;gap:7px}article{padding:11px}.entry{grid-template-columns:1fr auto}.entry b{grid-column:1/-1}#list{max-height:245px}h1{font-size:27px}}
+</style>
+<header><nav><b>Meridian AI &nbsp; / &nbsp; Security GRC</b><small>Fictional company &nbsp; · &nbsp; Q4 2026</small></nav></header>
+<main>
+<div class="line"><div><h1>Common control framework</h1><p>Explore the library or replay a quarter-end evidence review.</p></div><button id="download">Export selected control ↓</button></div>
+<div id="stats"></div>
+<div class="grid"><section>
+<div class="tools"><input id="q" aria-label="Search controls" placeholder="Search for a control, owner or risk">
+<select id="filter" aria-label="Scope"><option>Review queue</option><option>All controls</option><option>AI controls</option><option>Untested</option></select>
+<select id="domain" aria-label="Domain"><option value="">All domains</option></select>
+<button id="reset">Reset</button></div>
+<div id="list"></div><p id="count"></p></section>
+<aside><div id="heading"></div><div id="tabs"></div><div id="view" aria-live="polite"></div></aside></div>
+<footer><a href="controls.csv">Control library (CSV)</a><a href="oscal.json">OSCAL catalog</a><a href="evidence.json">Source evidence</a><a href="review.md" download>Review memo</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+function add(parent,tag,text,cls=''){
+  const elem=document.createElement(tag)
+  elem.textContent=text
+  elem.className=cls
+  parent.append(elem)
+  return elem
+}
+function start([data,stages]){
+  let stage='initial',selected='IAM-004',tab='Review'
+  const original=data.findIndex(c=>c.id===selected)
+  const scope=$('filter'),domain=$('domain'),q=$('q')
+  const groups=[...new Set(data.map(c=>c.domain))]
+  for(const group of groups.sort())domain.add(new Option(group,group))
+  const ai=c=>['AIG','MOD','AGT','NHI','AID','AIE','AIR','AIL','AIT','HIL','RAG','MCP','LAB'].includes(c.domain)
+  function render(){
+    data[original]=stages[stage]
+    const queue=data.filter(c=>c.outcome!=='Untested')
+    $('stats').replaceChildren()
+    for(const [title,num] of [['Control activities',data.length],['AI controls',data.filter(ai).length],['Reviewed',queue.length],['Need follow-up',queue.filter(c=>c.outcome!=='Supported').length]]){
+      const a=add($('stats'),'article','')
+      add(a,'small',title)
+      add(a,'strong',num)
+    }
+    const filtered=data.filter(c=>(!domain.value||domain.value===c.domain)&&
+      (scope.value==='All controls'||scope.value==='Review queue'&&queue.includes(c)||scope.value==='AI controls'&&ai(c)||scope.value===c.outcome)&&
+      Object.values(c).join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+    $('list').replaceChildren()
+    if(!filtered.some(c=>c.id===selected))selected=filtered[0]?.id
+    for(const c of filtered){
+      const b=add($('list'),'button','','entry')
+      b.setAttribute('aria-pressed',c.id===selected)
+      add(b,'b',c.id)
+      add(b,'span',c.action)
+      add(b,'em',c.outcome,c.outcome)
+      b.onclick=()=>{selected=c.id;tab='Review';render();if(innerWidth<=900)$('heading').scrollIntoView()}
+    }
+    $('count').textContent=filtered.length+' shown · Totals above cover the entire library.'
+    const c=filtered.find(c=>c.id===selected)
+    const h=$('heading'),v=$('view'),tabs=$('tabs')
+    for(const e of [h,v,tabs])e.replaceChildren()
+    $('download').disabled=!c
+    if(!c){v.textContent='No matches. Try All controls or reset the filters.';return}
+    const line=add(h,'div','','line')
+    add(line,'small',c.id+' / '+c.objective_group)
+    add(line,'em',c.outcome,c.outcome)
+    add(h,'h2',c.action)
+    add(h,'p',c.operator+' · '+c.system+' · '+c.frequency)
+    for(const label of ['Review','Risk & limits','Test procedure']){
+      const b=add(tabs,'button',label)
+      b.setAttribute('aria-pressed',label===tab)
+      b.onclick=()=>{tab=label;render()}
+    }
+    function block(title,body){
+      const a=add(v,'div','','box')
+      add(a,'small',title)
+      add(a,'p',body)
+    }
+    if(tab==='Review'){
+      if(c.id==='IAM-004'){
+        add(v,'small','Replay evidence')
+        const menu=add(v,'select','','stage')
+        menu.setAttribute('aria-label','Evidence stage')
+        for(const [i,label] of ['Initial submission','Additional decisions','Retest with removal receipt'].entries())menu.add(new Option((i+1)+' · '+label,Object.keys(stages)[i]))
+        menu.value=stage
+        menu.onchange=()=>{stage=menu.value;render()}
+      }
+      block('Evidence • '+c.evidence,c.detail||'No sample provided. The reviewer has no basis for a conclusion.')
+      block('Independent review',c.disposition)
+      add(v,'p','Design: '+c.design+' · Simulated review only')
+    }else if(tab==='Risk & limits'){
+      block(c.risk_id+' · '+c.objective,c.risk)
+      block(c.appetite_id+' · '+c.appetite+' appetite',c.metric+' · Maximum per quarter: '+c.limit)
+      block('If breached · '+c.risk_owner,c.breach_action)
+      add(v,'p','NIST CSF 2.0 · '+c.csf+(c.owasp?' / OWASP '+c.owasp:'')+' · Partial alignment')
+    }else{
+      block('Procedure · '+c.frequency,c.procedure)
+      block('Scope','Use the full in-scope population for this exercise. Reconcile identifiers to an independent source before counting exceptions.')
+      block('Conclusion','Report confirmed deviations separately from missing records. Keep any approved exception visible.')
+    }
+    $('download').onclick=()=>{
+      const a=document.createElement('a')
+      a.download=c.id+'.json'
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({stage,control:c},null,2)],{type:'application/json'}))
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+    }
+  }
+  function refresh(){render();$('list').scrollTop=0}
+  scope.onchange=refresh
+  domain.onchange=q.oninput=()=>{scope.value='All controls';refresh()}
+  $('reset').onclick=()=>{q.value=domain.value='';scope.selectedIndex=0;selected='IAM-004';tab='Review';stage='initial';refresh()}
+  render()
+}
+Promise.all(['catalog','review'].map(n=>fetch(n+'.json').then(r=>r.json()))).then(start)
+.catch(()=>$('count').textContent='Could not load control data. Serve the generated site over HTTP.')
+</script></html>
