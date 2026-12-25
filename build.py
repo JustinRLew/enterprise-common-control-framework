@@ -3,6 +3,7 @@ import csv
 from datetime import date
 import json
 from pathlib import Path
+from intake import write_intake
 import shutil
 import uuid
 
@@ -119,6 +120,7 @@ if __name__ == "__main__":
     site.mkdir(exist_ok=True)
     data = json.loads((ROOT/"evidence.json").read_text())
     initial = assess(data)
+    write_intake(initial,site)
     versions = {s:next(c for c in assess(data,s) if c["id"]=="IAM-004")
                 for s in ("initial","supplement","retest")}
     for name,obj in [("catalog",initial),("review",versions),("oscal",oscal(initial))]:
