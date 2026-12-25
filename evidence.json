@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-12-31",
+  "inventory": {"E10":"employee","E11":"employee","C09":"contractor","A03":"agent","S15":"service"},
+  "quarterly_decisions": {"E10":"retain","E11":"retain","S15":"remove"},
+  "removal_receipts": ["S15"],
+  "supplement": {"C09":"retain","A03":"remove"},
+  "refunds": [["R1", "T1", 80, "u1", 14], ["R2", "T2", 250, "u2", 15]],
+  "approvals": {"R1":["T1",80,"u2",11],"R2":["T2",250,"u2",12]},
+  "provider": {"service":"managed compute","through":"2026-09-30","bridge":false},
+  "feed_days_missing": [0,0,1,0,2,0,0,0,0,1,0,3],
+  "reviewed_release": {"required":["unit","policy"],"completed":["policy","unit"]},
+  "waiver": {"resource":"C09","owner":"Identity team","expires":"2026-12-30","reason":"Vendor transition"}
+}
